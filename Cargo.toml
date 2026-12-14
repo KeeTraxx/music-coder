@@ -2,6 +2,9 @@
 name = "music-coder"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
+description = "Compose music in a Strudel-style text notation, engrave it with LilyPond and play it through a SoundFont"
+repository = "https://github.com/KeeTraxx/music-coder"
 
 [dependencies]
 clap = { version = "4.6.10", features = ["derive"] }

@@ -200,4 +200,4 @@ skip otherwise.
 
 ## License
 
-MIT.
+MIT, see [LICENSE](LICENSE).
