@@ -1,0 +1,27 @@
+---
+source: tests/score.rs
+expression: ly_for(&path)
+---
+\version "2.24.0"
+\language "english"
+
+\header {
+  title = "Chords and Accents"
+  tagline = ##f
+}
+
+\score {
+  <<
+    \new Staff \with { instrumentName = "keys" } {
+      \clef treble \key c \major \time 4/4 \tempo 4 = 120
+      <c' e' g'>4-> r4 <d' f' a'>2 |
+      c'4-> e'4 <g'-> c''>4 r4 |
+    }
+    \new DrumStaff \with { instrumentName = "drums" } \drummode {
+      \time 4/4
+      <bd hh>4-> hh4 <sn hh>4 hh4 |
+      bd4 ss4 hc4 tomml4 |
+    }
+  >>
+  \layout { }
+}

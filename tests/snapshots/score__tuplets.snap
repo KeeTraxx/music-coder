@@ -1,0 +1,29 @@
+---
+source: tests/score.rs
+expression: ly_for(&path)
+---
+\version "2.24.0"
+\language "english"
+
+\header {
+  title = "Tuplets"
+  tagline = ##f
+}
+
+\score {
+  <<
+    \new Staff \with { instrumentName = "lead" } {
+      \clef treble \key c \major \time 4/4 \tempo 4 = 120
+      \tuplet 3/2 { c'2 e'2 g'2 } |
+      c'4 \tuplet 3/2 { e'8 f'8 g'8 } r2 |
+      \tuplet 3/2 2 { c'4 c'4 c'4 c'4 c'4 c'4 } |
+      \tuplet 3/2 { c'2 \tuplet 3/2 { e'4 f'4 g'4 } g'2 } |
+      \tuplet 5/4 { c''4 d''4 e''4 f''4 g''4 } |
+    }
+    \new DrumStaff \with { instrumentName = "drums" } \drummode {
+      \time 4/4
+      \repeat percent 5 { \tuplet 7/4 { r4 hh4 r4 hh4 r4 hh4 r4 } | }
+    }
+  >>
+  \layout { }
+}

@@ -1,0 +1,22 @@
+---
+source: tests/score.rs
+expression: ly_for(&path)
+---
+\version "2.24.0"
+\language "english"
+
+\header {
+  tagline = ##f
+}
+
+\score {
+  <<
+    \new Staff \with { instrumentName = "jig" } {
+      \clef treble \key c \major \time 6/8 \tempo 4 = 60
+      d''4. e''4. |
+      d''8 e''8 fs''8 g''8 a''8 b''8 |
+      a''4 fs''8 d''4. |
+    }
+  >>
+  \layout { }
+}

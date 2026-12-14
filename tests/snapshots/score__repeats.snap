@@ -1,0 +1,49 @@
+---
+source: tests/score.rs
+expression: ly_for(&path)
+---
+\version "2.24.0"
+\language "english"
+
+\header {
+  title = "Repeats"
+  tagline = ##f
+}
+
+\score {
+  <<
+    \new Staff \with { instrumentName = "lead" } {
+      \clef treble \key c \major \time 4/4 \tempo 4 = 120
+      \repeat volta 3 {
+        c'4 e'4 g'4 c''4 |
+        d'4 f'4 a'4 d''4 |
+        \textEndMark "3x"
+      }
+      c''4 r4 r2 |
+      e'1 |
+      f'1 |
+      g'1 |
+      a'1 |
+    }
+    \new Staff \with { instrumentName = "bass" } {
+      \clef bass \key c \major \time 4/4
+      \repeat volta 3 {
+        c1 |
+        d1 |
+      }
+      c1 |
+      d1 |
+      c1 |
+      d1 |
+      c1 |
+    }
+    \new DrumStaff \with { instrumentName = "drums" } \drummode {
+      \time 4/4
+      \repeat volta 3 {
+        \repeat percent 2 { bd4 sn4 bd4 sn4 | }
+      }
+      \repeat percent 5 { bd4 sn4 bd4 sn4 | }
+    }
+  >>
+  \layout { }
+}

@@ -1,0 +1,24 @@
+---
+source: tests/score.rs
+expression: ly_for(&path)
+---
+\version "2.24.0"
+\language "english"
+
+\header {
+  title = "Waltz and Jig"
+  tagline = ##f
+}
+
+\score {
+  <<
+    \new Staff \with { instrumentName = "waltz" } {
+      \clef treble \key c \major \time 3/4 \tempo 4 = 140
+      c'4 e'4 g'4 |
+      c'4. e'4. |
+      c'2. |
+      c4 r2 |
+    }
+  >>
+  \layout { }
+}

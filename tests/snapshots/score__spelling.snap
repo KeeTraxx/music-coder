@@ -1,0 +1,22 @@
+---
+source: tests/score.rs
+expression: ly_for(&path)
+---
+\version "2.24.0"
+\language "english"
+
+\header {
+  title = "Spelling"
+  tagline = ##f
+}
+
+\score {
+  <<
+    \new Staff \with { instrumentName = "lead" } {
+      \clef treble \key d \minor \time 4/4 \tempo 4 = 120
+      as4 bf4 cs'4 df'4 |
+      fs'4 gf'4 b'4 bf'4 |
+    }
+  >>
+  \layout { }
+}
